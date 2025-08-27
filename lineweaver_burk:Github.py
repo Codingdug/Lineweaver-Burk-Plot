@@ -16,7 +16,10 @@ slope, intercept, r_value, p_value, std_err = linregress(inv_S, inv_v)
 Vmax = 1 / intercept
 Km = slope * Vmax
 
+print(f"Slope: {slope:.3f}, Intercept: {intercept:.3f}")
 plt.figure(figsize=(8, 5))
+plt.xlim(0, 3)
+plt.ylim(0, 25)
 plt.scatter(inv_S, inv_v, color='blue', label='Data')
 plt.plot(inv_S, slope * inv_S + intercept, color='red', label='Fit')
 plt.xlabel('1 / [S] (1/mM)')
